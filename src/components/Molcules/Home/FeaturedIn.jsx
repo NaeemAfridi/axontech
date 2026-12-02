@@ -1,59 +1,62 @@
-import React from "react";
-import reactIcon from "../../../assets/react.svg";
-import flutterIcon from "../../../assets/flutter-logo.svg";
-import laravalIcon from "../../../assets/laraval.svg";
-import xdIcon from "../../../assets/xd-icon.svg";
-import figmaIcon from "../../../assets/figma.svg";
+import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import {
+  FaNodeJs,
+  FaReact,
+  FaShopify,
+  FaWordpress,
+} from "react-icons/fa";
+import {
+  SiMongodb,
+  SiNestjs,
+  SiNextdotjs,
+  SiPostgresql,
+} from "react-icons/si";
+import { FiCpu } from "react-icons/fi";
 
-AOS.init();
+const techStack = [
+  { name: "React", Icon: FaReact, color: "text-sky-500" },
+  { name: "Next.js", Icon: SiNextdotjs, color: "text-gray-900" },
+  { name: "Node.js", Icon: FaNodeJs, color: "text-emerald-600" },
+  { name: "NestJS", Icon: SiNestjs, color: "text-rose-600" },
+  { name: "PostgreSQL", Icon: SiPostgresql, color: "text-blue-700" },
+  { name: "MongoDB", Icon: SiMongodb, color: "text-green-600" },
+  { name: "WordPress", Icon: FaWordpress, color: "text-sky-700" },
+  { name: "Shopify", Icon: FaShopify, color: "text-emerald-500" },
+  { name: "AI Agents", Icon: FiCpu, color: "text-[#00A7E1]" },
+];
 
 const FeaturedIn = () => {
-  const icon = [
-    { icon: flutterIcon, name: "Flutter" },
-    { icon: reactIcon, name: "React" },
-    { icon: laravalIcon, name: "Laraval" },
-    { icon: figmaIcon, name: "Figma" },
-    { icon: xdIcon, name: "Adobe XD" },
-  ];
+  useEffect(() => {
+    AOS.init({ once: true });
+  }, []);
+
   return (
-    <div className="bg-transparent w-full mx-auto flex flex-col mt-16 gap-6">
-      <div className="bg-transparent w-full mx-auto flex flex-row">
-        <span className="border-r-2 text-[#293241] border-[#2221218c] pr-5 mr-5 text-lg font-semibold leading-7">
-          Featured In
+    <section className="bg-transparent w-full mx-auto flex flex-col mt-12 gap-5">
+      <div className="w-full mx-auto flex flex-wrap items-center gap-3">
+        <span className="border-r-2 text-[#181945] border-[#2221218c] pr-4 text-base sm:text-lg font-semibold">
+          Core Technologies
         </span>
-
-        <a href="#">
-          <span className="hover:text-[#00a7e180] text-[rgba(0,167,225,0.9)] text-lg font-semibold leading-7">
-            Trusted by tech leaders
-          </span>
-        </a>
+        <span className="text-[#00A7E1] text-sm sm:text-base font-medium">
+          Modern web, e-commerce, database &amp; AI automation stack
+        </span>
       </div>
-      <div className="bg-transparent w-full flex justify-center md:justify-start flex-wrap gap-5">
-        {icon.map((item, index) => (
-          <div
-            data-aos="flip-left"
-            data-aos-duration="1000"
-            key={index}
-            className="w-60 sm:w-36 h-24 sm:h-14 rounded-md flex items-center 
-            justify-center gap-5 sm:gap-3 sm:px-3 bg-white shadow-2xl
-            hover:bg-[#50a2c757]
-             hover:text-white hover:scale-x-[1.1] hover:scale-y-[1.2]
-              hover:duration-300 hover:ease-in-out 
-            "
-          >
-            <img
-              src={item.icon}
-              alt="loading .."
-              className="w-14 object-cover sm:w-6"
-            />
 
-            <span className="text-base font-medium">{item.name}</span>
+      <div className="w-full flex justify-center md:justify-start flex-wrap gap-3 sm:gap-4">
+        {techStack.map(({ name, Icon, color }) => (
+          <div
+            key={name}
+            data-aos="flip-left"
+            data-aos-duration="700"
+            className="px-4 py-3 rounded-xl flex items-center justify-center gap-2.5 bg-white shadow-sm border border-gray-100 hover:border-[#00A7E1] hover:shadow-md transition-all"
+          >
+            <Icon className={`w-5 h-5 ${color}`} aria-hidden="true" />
+            <span className="text-sm font-medium text-[#181945]">{name}</span>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

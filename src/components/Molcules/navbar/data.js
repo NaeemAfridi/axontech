@@ -5,9 +5,9 @@ export const itemList = [
     value: "home",
   },
   {
-    name: "Events",
-    to: "/events",
-    value: "event",
+    name: "Projects",
+    to: "/projects",
+    value: "projects",
   },
   {
     name: "About Us",
@@ -25,14 +25,9 @@ export const itemList = [
     value: "testimonial",
   },
   {
-    name: "Find Job",
+    name: "Careers",
     to: "/findjob",
     value: "findjob",
-  },
-  {
-    name: "Projects",
-    to: "/projects",
-    value: "projects",
   },
   {
     name: "Privacy Policy",

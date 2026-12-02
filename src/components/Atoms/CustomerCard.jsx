@@ -1,25 +1,29 @@
-import React from "react";
-import Avatar from "./Avatar";
+import { FiCheckCircle } from "react-icons/fi";
 
-import customer1 from "../../assets/customer1.png";
-import customer2 from "../../assets/customer2.png";
-import customer3 from "../../assets/customer3.png";
-import customer4 from "../../assets/customer4.png";
+const pillars = [
+  "Full-Stack Web",
+  "E-commerce Growth",
+  "AI Automation",
+];
 
-const CustomerCard = ({ className, src, alt }) => {
-  const images = [customer1, customer2, customer3, customer4];
-
+const CustomerCard = ({ className = "" }) => {
   return (
-    <div data-aos="fade-right" data-aos-duration="1000" className={className}>
-      <div>
-        <span className="text-sm font-semibold">Our Customers</span>
-      </div>
-      <div className="flex items-end my-1">
-        {images.map((item) => (
-          <Avatar key={item} src={item} alt="Loading..." />
+    <div
+      data-aos="fade-right"
+      data-aos-duration="1000"
+      className={`bg-white rounded-xl shadow-md border border-gray-100 p-4 ${className}`}
+    >
+      <span className="text-xs font-semibold uppercase tracking-wider text-[#00A7E1] block mb-2">
+        Delivery Pillars
+      </span>
+      <ul className="space-y-1.5 text-xs font-medium text-[#181945]">
+        {pillars.map((item) => (
+          <li key={item} className="flex items-center gap-2">
+            <FiCheckCircle className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+            <span>{item}</span>
+          </li>
         ))}
-        <span className="text-[#FF7344] text-base font-medium mx-3">+25K</span>
-      </div>
+      </ul>
     </div>
   );
 };
