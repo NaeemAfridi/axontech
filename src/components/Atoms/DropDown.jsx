@@ -1,49 +1,50 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
-const DropdownMenu = ({ list, title, placeholder }) => {
+const DropdownMenu = ({ list, title, placeholder, value, onChange }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectValue, setSelectValue] = useState("");
+  const [internalValue, setInternalValue] = useState("");
+  const currentValue = value !== undefined ? value : internalValue;
 
-  const toggleDropdown = () => {
-    setIsOpen(true);
-  };
-  const mouseLeave = () => {
-    setIsOpen(false);
-  };
-
-  const handleMouseLeave = () => {
-    setIsOpen(false);
-  };
-
-  const hanldeClick = (value) => {
-    setSelectValue(value);
+  const handleSelect = (option) => {
+    if (onChange) {
+      onChange(option);
+    } else {
+      setInternalValue(option);
+    }
     setIsOpen(false);
   };
 
   return (
-    <div className="w-full lg:mt-8 relative mb-8 ">
-      <label className="block text-sm md:text-base">{`${title} :`}</label>
-      <div className="flex rounded-md h-12 w-full">
+    <div className="w-full lg:mt-4 relative mb-4">
+      <label className="block text-sm md:text-base font-medium text-[#181945]">
+        {title} :
+      </label>
+      <div className="flex rounded-md h-12 w-full mt-2 shadow-sm border border-gray-200 bg-white relative">
         <input
           type="text"
-          value={selectValue}
-          onChange={(event) => setSelectValue(event.target.value)}
+          value={currentValue}
+          onChange={(event) => {
+            if (onChange) {
+              onChange(event.target.value);
+            } else {
+              setInternalValue(event.target.value);
+            }
+          }}
           placeholder={placeholder}
-          className="w-11/12 h-full text-sm px-5 my-2 focus:outline-none shadow-2xl"
+          className="w-10/12 h-full text-sm px-4 rounded-l-md focus:outline-none bg-transparent"
         />
-        <div
-          className="w-2/12 mt-2 bg-white h-full flex justify-center items-center"
+        <button
+          type="button"
+          className="w-2/12 bg-white h-full flex justify-center items-center rounded-r-md border-l border-gray-100 focus:outline-none"
           aria-expanded={isOpen}
-          id="menu-button"
-          aria-haspopup="true"
-          onMouseEnter={toggleDropdown}
-          onMouseLeave={mouseLeave}
+          aria-haspopup="listbox"
+          aria-label={`Toggle ${title} options`}
+          onClick={() => setIsOpen((prev) => !prev)}
         >
           <svg
-            className={`bg-transparent -mr-1 h-8 w-7 text-gray-500 gap-x-1.5
-             rounded-md 
-             ${isOpen ? "rotate-180" : "rotate-0"}
-  `}
+            className={`h-5 w-5 text-gray-500 transition-transform ${
+              isOpen ? "rotate-180" : "rotate-0"
+            }`}
             viewBox="0 0 20 20"
             fill="currentColor"
             aria-hidden="true"
@@ -54,33 +55,26 @@ const DropdownMenu = ({ list, title, placeholder }) => {
               clipRule="evenodd"
             />
           </svg>
-          {isOpen && (
-            <div
-              className="w-full absolute right-[0px] top-[70px] z-10 mt-2 
-          origin-top-right rounded-md bg-gray-100 shadow-lg ring-opacity-5 focus:outline-none"
-              role="menu"
-              aria-orientation="vertical"
-              aria-labelledby="menu-button"
-              tabIndex="-1"
-            >
-              <ul className="py-1" role="none">
-                {list.map((item) => (
-                  <li
-                    key={item.id}
-                    className="text-gray-700 block px-4 py-2 text-sm md:text-base
-                    hover:bg-gray-200 hover:text-[#29B5E6]"
-                    role="menuitem"
-                    tabIndex="-1"
-                    id="menu-item-0"
-                    onClick={() => hanldeClick(item)} // Handle click and set value
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
+        </button>
+
+        {isOpen && (
+          <ul
+            className="w-full absolute left-0 top-12 z-20 mt-1 rounded-md bg-white border border-gray-200 shadow-lg py-1 max-h-56 overflow-y-auto"
+            role="listbox"
+          >
+            {list.map((item) => (
+              <li key={item}>
+                <button
+                  type="button"
+                  className="w-full text-left text-gray-700 block px-4 py-2 text-sm hover:bg-cyan-50 hover:text-[#00A7E1]"
+                  onClick={() => handleSelect(item)}
+                >
+                  {item}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );

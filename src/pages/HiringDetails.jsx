@@ -1,139 +1,141 @@
-import img from "../assets/hiringoffer.png";
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import { Button } from "../components/Atoms";
+import { details } from "../assets/data/blogs";
 
 const HiringDetails = () => {
+  const { slug } = useParams();
+  const article = details.find((item) => item.slug === slug) || details[0];
+  const [commentForm, setCommentForm] = useState({
+    name: "",
+    email: "",
+    comment: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!commentForm.name.trim() || !commentForm.comment.trim()) return;
+    setSubmitted(true);
+    setCommentForm({ name: "", email: "", comment: "" });
+  };
+
   return (
-    <div className=" pb-5 mx-7 my-10 lg:px-16 flex flex-col gap-6">
-      <div
-        className=" mx-auto text-start flex flex-col items-start
-          w-full"
-      >
-        <span
-          className=" block font-bold text-center md:text-start
-            text-xl md:text-2xl"
+    <div className="pb-12 mx-5 sm:mx-8 my-10 lg:px-16 flex flex-col gap-6 max-w-5xl xl:mx-auto">
+      <div className="flex items-center justify-between gap-4">
+        <Link
+          to="/blogs"
+          className="text-sm font-semibold text-[#00A7E1] hover:underline"
         >
-          Hiring Offshore Developers – Mistakes And Key Steps to Avoid
-        </span>
-        <div className=" text-[9px] md:text-[12px] my-1 mx-auto md:mx-0">
-          <span className="">Monday, January 07 2023</span>
-          <span className=" mx-2 md:mx-5">|</span>
-          <span className="">By Muhammad Suleman</span>
-        </div>
-        <span className=" my-3 text-sm md:text-base text-center sm:text-start">
-          Lorem ipsum dolor sit amet consectetur. Nulla et bibendum lectus
-          dictum sed lacus dignissim dolor. Feugiat nulla aliquet quisque quam
-          arcu neque amet. Amet metus pellentesque eget scelerisque fringilla.
-          Mattis ut sed eget dui suspendisse est gravida vitae quam. Proin sem
-          nunc at sit ac sit lacus interdum. Velit in eu nunc nisi. Nunc
-          adipiscing eget arcu egestas tellus gravida ac vitae. Et sit in
-          habitant dolor in morbi. Cursus eu id egestas dis pulvinar vulputate
-          pharetra enim. Nec faucibus imperdiet nisl penatibus at metus. Integer
-          sit ac morbi cursus enim tristique. Morbi volutpat lacus suspendisse
-          diam egestas sed tincidunt.
+          &larr; Back to all articles
+        </Link>
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#00A7E1] bg-cyan-50 px-3 py-1 rounded-full">
+          {article.category}
         </span>
       </div>
+
+      <header className="flex flex-col items-start w-full">
+        <h1 className="font-bold text-2xl md:text-3xl text-[#181945] leading-snug">
+          {article.title}
+        </h1>
+        <div className="text-xs md:text-sm text-gray-500 my-2 flex flex-wrap items-center gap-2">
+          <span>{article.author}</span>
+          <span>|</span>
+          <span>{article.readTime}</span>
+        </div>
+        <p className="my-3 text-sm md:text-base text-gray-700 leading-relaxed">
+          {article.content}
+        </p>
+      </header>
+
       <div>
         <img
           data-aos="fade-up"
-          data-aos-duration="1000"
-          src={img}
-          alt="loading..."
-          className="object-cover"
+          data-aos-duration="900"
+          src={article.img}
+          alt={article.title}
+          className="w-full max-h-[380px] object-cover rounded-2xl shadow-md"
         />
       </div>
-      <div className=" mx-auto text-start flex flex-col items-start w-full ">
-        <span
-          className=" ww-full block font-bold text-center md:text-start
-            text-lg md:text-lg"
-        >
-          10 Common Mistakes to Avoid While Hiring Offshore Developers
-        </span>
 
-        <span className=" my-3 text-sm md:text-base text-center sm:text-start">
-          Lorem ipsum dolor sit amet consectetur. Nulla et bibendum lectus
-          dictum sed lacus dignissim dolor. Feugiat nulla aliquet quisque quam
-          arcu neque amet. Amet metus pellentesque eget scelerisque fringilla.
-          Mattis ut sed eget dui suspendisse est gravida vitae quam. Proin sem
-          nunc at sit ac sit lacus interdum. Velit in eu nunc nisi. Nunc
-          adipiscing eget arcu egestas tellus gravida ac vitae. Et sit in
-          habitant dolor in morbi. Cursus eu id egestas dis pulvinar vulputate
-          pharetra enim. Nec faucibus imperdiet nisl penatibus at metus. Integer
-          sit ac morbi cursus enim tristique. Morbi volutpat lacus suspendisse
-          diam egestas sed tincidunt.
-        </span>
+      <div className="space-y-6 mt-2">
+        {article.sections.map((section) => (
+          <section key={section.heading} className="space-y-2">
+            <h2 className="font-semibold text-lg md:text-xl text-[#181945]">
+              {section.heading}
+            </h2>
+            <p className="text-sm md:text-base text-gray-600 leading-relaxed">
+              {section.body}
+            </p>
+          </section>
+        ))}
       </div>
-      <div
-        className=" mx-auto text-start flex flex-col items-start
-          w-full 
-          "
-      >
-        <span
-          className=" w-full block font-bold text-center md:text-start
-            text-lg md:text-lg"
-        >
-          Focusing solely on cost:
-        </span>
-        <span className=" my-3 text-sm md:text-base text-center sm:text-start">
-          Lorem ipsum dolor sit amet consectetur. Nulla et bibendum lectus
-          dictum sed lacus dignissim dolor. Feugiat nulla aliquet quisque quam
-          arcu neque amet. Amet metus pellentesque eget scelerisque fringilla
-        </span>
-      </div>
-      <div
-        className=" mx-auto text-start flex flex-col items-start
-          w-full
-          "
-      >
-        <span
-          className=" w-full block font-bold text-center md:text-start
-            text-lg md:text-lg"
-        >
-          Not Doing Thorough Research:
-        </span>
-        <span className=" my-3 text-sm md:text-base text-center sm:text-start">
-          Lorem ipsum dolor sit amet consectetur. Nulla et bibendum lectus
-          dictum sed lacus dignissim dolor. Feugiat nulla aliquet quisque quam
-          arcu neque amet. Amet metus pellentesque eget scelerisque fringilla
-        </span>
-      </div>
-      <hr
-        width="70%"
-        className="mx-auto h-[3px]  bg-[rgba(0,0,0,0.50)] my-10"
-      />
-      <div className=" flex flex-col md:flex-row">
-        <div className="w-full md:w-6/12">
-          <div className="mb-8">
-            <label className="block text-sm">Name :</label>
-            <input
-              type="text"
-              className="w-full md:w-7/12 h-12 text-sm  rounded-md px-5 my-2 focus:outline focus:outline-indigo-400 shadow-2xl "
-            />
-          </div>
-          <div className="mb-8">
-            <label className="block text-sm">Email :</label>
-            <input
-              type="text"
-              className="w-full md:w-7/12 h-12 text-sm  rounded-md px-5 my-2 focus:outline-none focus:ring-1 focus:ring-indigo-400 shadow-2xl"
-            />
-          </div>
-        </div>
-        <div className="w-full md:w-6/12">
+
+      <hr className="border-gray-200 my-6" />
+
+      <form onSubmit={handleSubmit} className="flex flex-col md:flex-row gap-6">
+        <div className="w-full md:w-5/12 space-y-5">
           <div>
-            <label className="block text-sm">Write your coment :</label>
-            <textarea
-              className="w-full my-2 px-3 py-2 text-sm rounded-md focus:outline-none focus:ring-1 focus:ring-indigo-400 shadow-2xl"
-              rows="8"
-              placeholder="Enter your text here..."
-            ></textarea>
-            <Button
-              title="Submit"
-              className="w-20 md:w-24 bg-custom-gradient font-medium
-                   items-center border-0 py-1 md:py-2 px-3 md:px-6 rounded-lg focus:outline-none
-                 text-gray-200 text-sm md:text-base my-3"
+            <label htmlFor="comment-name" className="block text-sm font-medium mb-1">
+              Name
+            </label>
+            <input
+              id="comment-name"
+              type="text"
+              required
+              value={commentForm.name}
+              onChange={(e) =>
+                setCommentForm((prev) => ({ ...prev, name: e.target.value }))
+              }
+              placeholder="Your name"
+              className="w-full h-11 text-sm rounded-lg px-4 border border-gray-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#00A7E1] shadow-sm"
+            />
+          </div>
+          <div>
+            <label htmlFor="comment-email" className="block text-sm font-medium mb-1">
+              Email
+            </label>
+            <input
+              id="comment-email"
+              type="email"
+              value={commentForm.email}
+              onChange={(e) =>
+                setCommentForm((prev) => ({ ...prev, email: e.target.value }))
+              }
+              placeholder="you@example.com"
+              className="w-full h-11 text-sm rounded-lg px-4 border border-gray-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#00A7E1] shadow-sm"
             />
           </div>
         </div>
-      </div>
+
+        <div className="w-full md:w-7/12">
+          <label htmlFor="comment-body" className="block text-sm font-medium mb-1">
+            Leave a Comment or Question
+          </label>
+          <textarea
+            id="comment-body"
+            required
+            rows="6"
+            value={commentForm.comment}
+            onChange={(e) =>
+              setCommentForm((prev) => ({ ...prev, comment: e.target.value }))
+            }
+            placeholder="Share your thoughts or ask our engineering team..."
+            className="w-full px-4 py-3 text-sm rounded-lg border border-gray-200 bg-white focus:outline-none focus:ring-1 focus:ring-[#00A7E1] shadow-sm"
+          />
+          {submitted && (
+            <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 mt-2">
+              Thank you for your note! For direct project inquiries, please reach
+              out via our Contact page.
+            </p>
+          )}
+          <Button
+            type="submit"
+            title="Submit"
+            className="bg-custom-gradient font-medium py-2 px-6 rounded-lg focus:outline-none text-white text-sm mt-3"
+          />
+        </div>
+      </form>
     </div>
   );
 };

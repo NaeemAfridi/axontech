@@ -1,33 +1,47 @@
-import React from "react";
-import amico from "../../assets/amico.svg";
+import {
+  FiCode,
+  FiCpu,
+  FiGlobe,
+  FiLayers,
+  FiMessageSquare,
+  FiRepeat,
+  FiServer,
+  FiShoppingBag,
+  FiSliders,
+} from "react-icons/fi";
+import { FaWordpress } from "react-icons/fa";
 
-const ServiceCard = ({ src, alt, title }) => {
+const iconMap = {
+  code: FiCode,
+  layers: FiLayers,
+  wordpress: FaWordpress,
+  shopping: FiShoppingBag,
+  cpu: FiCpu,
+  bot: FiSliders,
+  chat: FiMessageSquare,
+  globe: FiGlobe,
+  workflow: FiRepeat,
+  plug: FiServer,
+};
+
+const ServiceCard = ({ title, description, iconKey }) => {
+  const Icon = iconMap[iconKey] || FiCode;
+
   return (
-    <div className="w-[90%] h-36 flex flex-col justify-center items-center gap-2 bg-[#FCF1E1] rounded-lg px-5 text-center">
-      {/* <div className="w-[16%] h-36 flex flex-col justify-center items-start gap-2 bg-[rgba(255,232,199,0.91)] rounded-lg px-5 "> */}
-      <img
-        src={src}
-        alt="loading..."
-        className="sm:w-18 sm:h-16 h-16 object-cover"
-      />
-      <p className="text-base sm:text-md font-medium mb-3">{title}</p>
+    <div className="w-full h-full flex flex-col justify-start items-start gap-3 bg-[#FCF1E1] hover:bg-[#fae8cc] transition-colors rounded-xl p-5 shadow-sm">
+      <div className="w-11 h-11 rounded-lg bg-white flex items-center justify-center text-[#00A7E1] shadow-sm">
+        <Icon className="w-5 h-5" aria-hidden="true" />
+      </div>
+      <h3 className="text-base font-semibold text-[#181945] leading-snug">
+        {title}
+      </h3>
+      {description && (
+        <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+          {description}
+        </p>
+      )}
     </div>
   );
 };
 
 export default ServiceCard;
-
-// import React from "react";
-// import amico from "../../assets/amico.svg";
-
-// const ServiceCard = ({ src, alt, title }) => {
-//   return (
-//     <div className="w-[90%] h-36 flex flex-col justify-center items-center gap-2 bg-[#FCF1E1] rounded-lg px-5 text-center">
-//       {/* <div className="w-[16%] h-36 flex flex-col justify-center items-start gap-2 bg-[rgba(255,232,199,0.91)] rounded-lg px-5 "> */}
-//       <img src={src} alt="loading..." className="w-18 h-16" />
-//       <p className="text-sm sm:text-md font-medium">{title}</p>
-//     </div>
-//   );
-// };
-
-// export default ServiceCard;

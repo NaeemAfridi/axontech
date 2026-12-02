@@ -1,134 +1,58 @@
-import React, { useEffect } from "react";
-import "./style.css";
-import TestimonialCards from "../../Atoms/TestimonialCards";
-import { Swiper, SwiperSlide } from "swiper/react";
-import SwiperCore from "swiper";
-import {
-  FreeMode,
-  Mousewheel,
-  Navigation,
-  Pagination,
-  Scrollbar,
-} from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-import "swiper/css/pagination";
-
-import female from "../../../assets/testfemal.png";
-import man1 from "../../../assets/testman2.png";
-import man2 from "../../../assets/testMan1.png";
-import ukflag from "../../../assets/ukflag.svg";
-import plflag from "../../../assets/plflag.svg";
-import auflag from "../../../assets/auflag.svg";
-
-SwiperCore.use([Pagination]);
+import { Link } from "react-router-dom";
+import { FiCheckCircle } from "react-icons/fi";
+import { engagementHighlights } from "../../../assets/data/Testimonial";
 
 const Testimonial = () => {
-  const images = [
-    {
-      flag: ukflag,
-      img: man1,
-      title: "Zoe Mantis",
-      about: "Founder, Alpha Group",
-      content:
-        "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-    },
-    {
-      flag: auflag,
-      img: man2,
-      title: "Don Joe",
-      about: "Founder, Beta Group",
-      content:
-        "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-    },
-    {
-      flag: plflag,
-      img: female,
-      title: "Natalie Colin",
-      about: "Founder, Alpha Group",
-      content:
-        "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-    },
-    {
-      flag: plflag,
-      img: female,
-      title: "Natalie Colin",
-      about: "Founder, Alpha Group",
-      content:
-        "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-    },
-  ];
-
   return (
-    <div
-      data-aos="fade-right"
-      data-aos-duration="1000"
-      className=" w-full mb-10 "
+    <section
+      data-aos="fade-up"
+      data-aos-duration="900"
+      className="w-full my-14"
     >
-      <div className=" w-full mt-14 flex flex-col ">
-        <span className="text-xl font-semibold">Testimontials</span>
-        <div
-          className="flex flex-col flex-wrap gap-5 mt-5
-                    sm:flex-row"
-        >
-          <Swiper
-            slidesPerView={1}
-            spaceBetween={10}
-            initialSlide={0}
-            centeredSlides={false}
-            modules={[FreeMode, Scrollbar, Mousewheel]}
-            pagination={{
-              clickableClass: "swiper-pagination-clickable",
-              el: ".swiper-pagination",
-              type: "custom", // Use 'cus   tom' pagination
-              renderCustom: function (swiper, current, total) {
-                let linesHTML = "";
-                console.log("curren", current);
-                for (let i = 0; i < total; i++) {
-                  const isActive = i + 1 === current ? " active" : "";
-                  linesHTML += `<div class="swiper-pagination-line${isActive}"></div>`;
-                }
-                return linesHTML;
-              },
-            }}
-            onSwiper={(swiper) => {
-              swiper = swiper;
-            }}
-            className="w-full mySwiper md:flex pb-14 justify-start relative"
-            breakpoints={{
-              640: {
-                slidesPerView: 2,
-                spaceBetween: 15,
-              },
-              768: {
-                slidesPerView: 2,
-                spaceBetween: 15,
-              },
-              1024: {
-                slidesPerView: 3,
-                spaceBetween: 15,
-              },
-            }}
-          >
-            {images.map((item) => (
-              <SwiperSlide key={item.title}>
-                <TestimonialCards
-                  src={item.img}
-                  title={item.title}
-                  about={item.about}
-                  content={item.content}
-                  flag={item.flag}
-                />
-              </SwiperSlide>
-            ))}
-            <div class="swiper-scrollbar-drag" draggable={true}></div>
-
-            <div className="swiper-pagination"></div>
-          </Swiper>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div>
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#00A7E1]">
+            Client Commitments
+          </span>
+          <h2 className="text-xl md:text-2xl font-semibold text-[#181945] mt-1">
+            How FLEXER Delivers Every Engagement
+          </h2>
+          <p className="text-sm text-gray-600 mt-1">
+            Verified client quotes are published only with direct authorization;
+            meanwhile, explore our live production deployments and delivery
+            standards.
+          </p>
         </div>
+        <Link
+          to="/testimonials"
+          className="text-sm font-semibold text-[#00A7E1] hover:underline whitespace-nowrap"
+        >
+          View delivery standards &rarr;
+        </Link>
       </div>
-    </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {engagementHighlights.slice(0, 3).map((item) => (
+          <div
+            key={item.id}
+            className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-3"
+          >
+            <div>
+              <div className="flex items-center gap-2 text-[#00A7E1] text-xs font-semibold uppercase mb-2">
+                <FiCheckCircle className="w-4 h-4 text-emerald-500" />
+                <span>{item.category}</span>
+              </div>
+              <h3 className="text-base font-semibold text-[#181945] mb-2">
+                {item.title}
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                {item.content}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 };
 

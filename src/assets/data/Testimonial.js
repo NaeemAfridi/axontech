@@ -1,273 +1,50 @@
-import female from "../testfemal.png";
-import man1 from "../testman2.png";
-import man2 from "../testMan1.png";
-import ukflag from "../ukflag.svg";
-import plflag from "../plflag.svg";
-import auflag from "../auflag.svg";
-
-export const details = [
+// Verified client reviews are only published after explicit client approval.
+// Until verified quotes are added, this module stores structured engagement commitments
+// so no fictional client names or fabricated reviews appear on the site.
+export const engagementHighlights = [
   {
-    flag: ukflag,
-    img: man1,
-    title: "Zoe Mantis",
-    about: "Founder, Alpha Group",
+    id: "production-transparency",
+    title: "Verifiable Production Delivery",
+    category: "Live Platforms",
     content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
+      "Every web platform in our verified portfolio—including Daftari, CEERAT, Najeeb Group of Companies, and Barq Khyber—can be inspected directly through its live link.",
   },
   {
-    flag: auflag,
-    img: man2,
-    title: "Don Joe",
-    about: "Founder, Beta Group",
+    id: "clear-prototype-scope",
+    title: "Clear Prototype vs. Production Scope",
+    category: "Honest Engineering",
     content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
+      "We clearly distinguish interactive UI/frontend prototypes such as The Space Press and Doctor On Call from full production systems so expectations stay transparent.",
   },
   {
-    flag: plflag,
-    img: female,
-    title: "Natalie Colin",
-    about: "Founder, Alpha Group",
+    id: "fullstack-ownership",
+    title: "Full-Stack & Database Ownership",
+    category: "Web Architecture",
     content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
+      "Applications built with React, Next.js, Node.js, NestJS, PostgreSQL, and MongoDB are delivered with clean structure and full client ownership.",
   },
   {
-    flag: plflag,
-    img: female,
-    title: "Natalie Colin",
-    about: "Founder, Alpha Group",
+    id: "ai-practical-automation",
+    title: "Practical AI & Workflow Automation",
+    category: "AI Agents",
     content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
+      "Our AI support, sales, HR, and multilingual translation agents are designed around measurable operational bottlenecks with clear human fallback.",
   },
   {
-    flag: ukflag,
-    img: man1,
-    title: "Zoe Mantis",
-    about: "Founder, Alpha Group",
+    id: "ecommerce-channel-focus",
+    title: "Multi-Channel E-commerce Execution",
+    category: "Shopify & Marketplaces",
     content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
+      "Dedicated graphic design and storefront support across Shopify, Amazon, eBay, and TikTok Shop tailored to product discoverability.",
   },
   {
-    flag: auflag,
-    img: man2,
-    title: "Don Joe",
-    about: "Founder, Beta Group",
+    id: "post-launch-continuity",
+    title: "Structured Post-Launch Support",
+    category: "Ongoing Care",
     content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: plflag,
-    img: female,
-    title: "Natalie Colin",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: plflag,
-    img: female,
-    title: "Natalie Colin",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: ukflag,
-    img: man1,
-    title: "Zoe Mantis",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: auflag,
-    img: man2,
-    title: "Don Joe",
-    about: "Founder, Beta Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: plflag,
-    img: female,
-    title: "Natalie Colin",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: ukflag,
-    img: man1,
-    title: "Zoe Mantis",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: auflag,
-    img: man2,
-    title: "Don Joe",
-    about: "Founder, Beta Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: plflag,
-    img: female,
-    title: "Natalie Colin",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: ukflag,
-    img: man1,
-    title: "Zoe Mantis",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: auflag,
-    img: man2,
-    title: "Don Joe",
-    about: "Founder, Beta Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: plflag,
-    img: female,
-    title: "Natalie Colin",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: ukflag,
-    img: man1,
-    title: "Zoe Mantis",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: auflag,
-    img: man2,
-    title: "Don Joe",
-    about: "Founder, Beta Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: plflag,
-    img: female,
-    title: "Natalie Colin",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: ukflag,
-    img: man1,
-    title: "Zoe Mantis",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: auflag,
-    img: man2,
-    title: "Don Joe",
-    about: "Founder, Beta Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: plflag,
-    img: female,
-    title: "Natalie Colin",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: ukflag,
-    img: man1,
-    title: "Zoe Mantis",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: auflag,
-    img: man2,
-    title: "Don Joe",
-    about: "Founder, Beta Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: plflag,
-    img: female,
-    title: "Natalie Colin",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: ukflag,
-    img: man1,
-    title: "Zoe Mantis",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: auflag,
-    img: man2,
-    title: "Don Joe",
-    about: "Founder, Beta Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: plflag,
-    img: female,
-    title: "Natalie Colin",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: ukflag,
-    img: man1,
-    title: "Zoe Mantis",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: auflag,
-    img: man2,
-    title: "Don Joe",
-    about: "Founder, Beta Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: plflag,
-    img: female,
-    title: "Natalie Colin",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-  },
-  {
-    flag: plflag,
-    img: female,
-    title: "Natalie Colin",
-    about: "Founder, Alpha Group",
-    content:
-      "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
+      "Direct communication channels, milestone tracking, and continuous support after launch so software evolves alongside your team.",
   },
 ];
+
+// Keep backward-compatible export name as an empty array until real client testimonials are supplied.
+export const details = [];

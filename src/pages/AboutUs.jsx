@@ -1,218 +1,189 @@
-import dentist1 from "../assets/dentist1.png";
-import dentist2 from "../assets/dentalCheck-up1.png";
-import dentist3 from "../assets/dentist3.png";
-import { Button, TeamCard } from "../components/Atoms";
-
-import blonde1 from "../assets/Blonde.png";
-import blonde2 from "../assets/Blonde1.png";
-import blueRef1 from "../assets/BlueRefl.png";
-import blueRef2 from "../assets/BlueRefl1.png";
-import young1 from "../assets/young-asian.png";
-import CheckIcon from "../assets/icons/CheckIcon";
 import { Link } from "react-router-dom";
+import heroImg from "../assets/Summer-Vibes.png";
+import laptopImg from "../assets/laptop.png";
+import analyticsImg from "../assets/analytics.png";
+import mobileImg from "../assets/mobile.png";
+import CheckIcon from "../assets/icons/CheckIcon";
+import { Button, TeamCard } from "../components/Atoms";
+import { currentTeam, previousTeam } from "../assets/data/teamData";
+
+const missionPoints = [
+  "Full-stack web engineering with modern frameworks and databases",
+  "Practical AI agents and workflow automation tailored to real operations",
+  "Multi-channel e-commerce execution across Shopify, Amazon, eBay, and TikTok Shop",
+  "Transparent communication, clean code, and post-launch reliability",
+];
 
 const AboutUs = () => {
-  const details = [
-    { img: blonde1, name: "umar", position: "project Manager" },
-    { img: blonde2, name: "umar", position: "project Manager" },
-    { img: blueRef1, name: "umar", position: "project Manager" },
-    { img: blueRef2, name: "umar", position: "project Manager" },
-  ];
-
-  const list = [
-    { content: "Top quality IT team" },
-    { constent: "State of the art IT services" },
-    { content: "Discount on all IT Services" },
-  ];
-
   return (
-    <div
-      className="pb-5 mx-8 my-10 lg:px-16
-    "
-    >
-      {/* section 1 */}
-      <div
-        className="h-auto flex flex-col justify-between gap-5
-             md:flex-row md:gap-5 "
-      >
+    <div className="pb-12 mx-5 sm:mx-8 my-10 lg:px-16 space-y-16">
+      {/* Section 1: About FLEXER */}
+      <section className="flex flex-col md:flex-row items-center justify-between gap-8">
         <div
           data-aos="fade-right"
           data-aos-duration="1000"
-          className="flex flex-col w-full justify-center
-                md:w-5/12 "
+          className="flex flex-col w-full md:w-6/12 text-center md:text-start"
         >
-          <span className="text-xl font-[500] flex gap-2 leading-8 mb-5 text-center md:text-start">
-            <h1 className="text-[#01a7e1] font-bold">
-              AXON<span className="text-green-500">TECH</span>
-            </h1>{" "}
-            Pvt.Ltd.
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#00A7E1] mb-2">
+            About Our Agency
           </span>
-          <span className="text-center md:text-start text-base">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat. Duis aute irure dolor in
-            reprehenderit in voluptate velit esse cillum.
-          </span>
-        </div>
-        <div
-          data-aos="fade-left"
-          data-aos-duration="1000"
-          className="w-6/12 flex gap-5 ps-4
-            sm:mx-auto sm:w-full sm:justify-center
-            md:gap-6 md:w-7/12 md:justify-end sm:gap-10
-            lg:w-7/12 lg:gap-7
-            xl:justify-center xl:w-6/12 xl:mr-0 xl:gap-28"
-        >
-          <img
-            src={dentist2}
-            className="w-60 h-[180px] self-start rounded-[1rem]
-                    sm:w-44 sm:h-[230px] sm:rounded-[2rem]
-                    md:w-52 md:h-[250px] 
-                    lg:h-[300px] lg:w-52
-                    xl:h-[300px] xl:w-64
-                    "
-          />
-          <img
-            src={dentist1}
-            className="w-60 h-[180px] self-end rounded-[1rem]
-                    sm:w-44 sm:h-[230px] sm:rounded-[2rem]
-                    md:w-52 md:h-[250px] md:mt-10
-                    lg:h-[300px] lg:w-52
-                    xl:h-[300px] xl:w-64
-                    "
-          />
-        </div>
-      </div>
-      {/* section 2 */}
-      <div className="flex flex-col md:flex-row justify-between mt-5 md:mt-0">
-        <div
-          data-aos="fade-right"
-          data-aos-duration="1000"
-          className="py-10 w-full md:w-6/12 relative "
-        >
-          <div
-            className="bg-[#DBEFFA] w-[190px] h-36 rounded-3xl ms-6
-          sm:w-[90%] sm:h-48 sm:ms-0
-          md:w-64 md:h-52 md:py-10
-          lg:w-80 
-          xl:w-96"
-          ></div>
-          <img
-            src={dentist3}
-            className="w-[215px] object-cover h-auto rounded-3xl absolute left-[50px] top-16 
-            md:w-[80%] md:left-10 md:top-[75px] md:h-56
-            lg:w-[70%]
-            xl:w-[70%]"
-          />
-        </div>
-        <div
-          data-aos="fade-left"
-          data-aos-duration="1000"
-          className=" py-10 w-full flex flex-col text-center gap-3 
-          md:gap-5 md:w-6/12 md: md:text-start md:py-10
-          xl:ps-[75px]
-        "
-        >
-          <p className="text-[#00A7E1] text-[13px] font-[500] mt-2">
-            OUR PRIORITY
+          <h1 className="text-3xl md:text-4xl font-bold text-[#181945] leading-tight mb-4">
+            <span className="text-[#01a7e1]">FLEX</span>
+            <span className="text-emerald-500">ER</span> — Software, E-commerce
+            &amp; AI Solutions
+          </h1>
+          <p className="text-gray-600 text-base leading-relaxed">
+            FLEXER is a digital engineering and automation agency focused on
+            building dependable web platforms, business management systems,
+            WordPress and Shopify storefronts, and intelligent AI workflows. We
+            partner with startups, enterprises, and growing brands to turn
+            operational bottlenecks into clean, scalable software.
           </p>
-          <h2 className="text-3xl font-[500] lg:max-w-[70%] leading-8  ">
-            Our clients are our priority
-          </h2>
-          <p className="text-[#181945] text-base ">
-            Lorem ipsum is placeholder text commonly used in the graphic, print,
-            and publishing industries for previewing layouts and visual mockups.
-          </p>
-          <Link to="/contact">
-            <Button
-              title="Contact"
-              className="w-20 md:w-28 bg-custom-gradient font-medium
-                   items-center -0 py-1 md:py-2 px-3 md:px-6 rounded-lg focus:outline-none
-                 text-gray-200 text-sm md:text-sm my-3"
-            />
-          </Link>
         </div>
-      </div>
 
-      {/* section 3 */}
-      <div className=" flex flex-col mt-5 md:mt-0 xl:mt-7">
-        <span className=" text-center text-2xl font-medium my-7 ">
-          Meet Our Talented Team Members
-        </span>
-        <div className="flex flex-wrap justify-center sm:justify-start !imporatnt:justify-start gap-8 mx-auto px-10 pt-5">
-          {details.map((items) => (
-            <TeamCard
-              image={items.img}
-              name={items.name}
-              position={items.position}
+        <div
+          data-aos="fade-left"
+          data-aos-duration="1000"
+          className="w-full md:w-6/12 grid grid-cols-2 gap-4"
+        >
+          <img
+            src={laptopImg}
+            alt="FLEXER full-stack web engineering workspace"
+            className="w-full h-48 sm:h-60 object-cover rounded-2xl shadow-md"
+          />
+          <img
+            src={analyticsImg}
+            alt="FLEXER business software and analytics systems"
+            className="w-full h-48 sm:h-60 object-cover rounded-2xl shadow-md md:mt-6"
+          />
+        </div>
+      </section>
+
+      {/* Section 2: Client Priority */}
+      <section className="flex flex-col md:flex-row items-center justify-between gap-10">
+        <div
+          data-aos="fade-right"
+          data-aos-duration="1000"
+          className="w-full md:w-5/12 relative flex justify-center"
+        >
+          <div className="bg-[#DBEFFA] rounded-3xl p-6 w-full max-w-md">
+            <img
+              src={heroImg}
+              alt="Collaborative software planning at FLEXER"
+              className="w-full h-64 object-contain"
             />
+          </div>
+        </div>
+
+        <div
+          data-aos="fade-left"
+          data-aos-duration="1000"
+          className="w-full md:w-6/12 flex flex-col text-center md:text-start gap-4"
+        >
+          <span className="text-[#00A7E1] text-xs font-semibold uppercase tracking-wider">
+            Our Priority
+          </span>
+          <h2 className="text-2xl md:text-3xl font-semibold text-[#181945] leading-snug">
+            Built Around Clarity, Speed &amp; Real Outcomes
+          </h2>
+          <p className="text-gray-600 text-base leading-relaxed">
+            Every engagement starts with understanding your business workflow—not
+            pushing generic templates. Whether launching a corporate platform,
+            digitizing school or enterprise records, scaling an online store, or
+            deploying AI customer support agents, our priority is shipping
+            maintainable solutions that work in production.
+          </p>
+          <div className="flex justify-center md:justify-start">
+            <Link to="/contact">
+              <Button
+                title="Start a Project"
+                className="bg-custom-gradient font-medium py-2.5 px-6 rounded-lg focus:outline-none text-white text-sm shadow-md"
+              />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Team */}
+      <section className="flex flex-col">
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <span className="text-[#00A7E1] text-xs font-semibold uppercase tracking-wider">
+            People Behind FLEXER
+          </span>
+          <h2 className="text-2xl md:text-3xl font-semibold text-[#181945] mt-1">
+            Leadership &amp; Engineering Team
+          </h2>
+          <p className="text-sm text-gray-600 mt-2">
+            Our multidisciplinary team combines business operations, full-stack
+            software development, graphic design, and marketplace commerce.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {currentTeam.map((member) => (
+            <TeamCard key={member.id} {...member} />
           ))}
         </div>
-      </div>
 
-      {/* section 4 */}
-      <div
-        data-aos="zoom-in"
-        data-aos-duration="1000"
-        className=" flex flex-col justify-center sm:justify-between !imporatnt:justify-start gap-5 
-        pt-10 sm:py-10 sm:pb-20
-        "
+        {/* Previous Experience / Alumni Section */}
+        <div className="mt-10 pt-8 border-t border-gray-200">
+          <div className="mb-5 text-center md:text-start">
+            <h3 className="text-lg font-semibold text-[#181945]">
+              Previous Team Experience &amp; Contributors
+            </h3>
+            <p className="text-xs sm:text-sm text-gray-600 mt-1">
+              Recognizing specialists who previously contributed to FLEXER
+              projects during their tenure with the agency.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {previousTeam.map((member) => (
+              <TeamCard key={member.id} {...member} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Mission & Vision */}
+      <section
+        data-aos="fade-up"
+        data-aos-duration="900"
+        className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100"
       >
-        <span className=" text-center mx-auto text-2xl font-medium mt-5 sm:my-7 ">
-          Our Mission
-        </span>
-        <div className=" flex flex-wrap justify-center sm:justify-between !imporatnt:justify-start gap-5">
-          <div className="flex flex-col md:flex-row justify-between mt-5 md:mt-0 ">
-            {/* Section 4 part1 */}
-            <div
-              className=" w-full flex flex-col text-center sm:text-start gap-3 
-              md:gap-5 md:w-6/12 md:text-start"
-            >
-              <p className="text-center md:text-start text-[#00A7E1] text-[13px] font-[500] mt-2">
-                EXPERTS IN IT
-              </p>
-              <h2 className="text-center md:text-start text-3xl font-[500] lg:max-w-[70%] leading-8 my-2 ">
-                Our Mission & Vision
-              </h2>
-              <p className="text-center md:text-start text-[#181945] text-base ">
-                Lorem ipsum is placeholder text commonly used in the graphic,
-                print, and publishing industries for previewing layouts.
-              </p>
-              <ul className="mx-auto md:mx-0 text-base">
-                {list.map((item) => {
-                  return (
-                    <div className="flex gap-3 text-[#181945] leading-8">
-                      <CheckIcon className="w-[18px] flex" />
-                      <li>Top quality IT team</li>
-                    </div>
-                  );
-                })}
-              </ul>
-            </div>
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="w-full md:w-7/12 flex flex-col gap-4 text-center md:text-start">
+            <span className="text-[#00A7E1] text-xs font-semibold uppercase tracking-wider">
+              Mission &amp; Vision
+            </span>
+            <h2 className="text-2xl md:text-3xl font-semibold text-[#181945]">
+              Practical Technology That Scales With Your Business
+            </h2>
+            <p className="text-gray-600 text-base leading-relaxed">
+              Our mission is to bridge modern software engineering, e-commerce
+              growth, and practical AI automation for organizations across the
+              globe—delivering systems that teams actually enjoy using.
+            </p>
+            <ul className="space-y-2.5 text-sm md:text-base text-[#181945] text-start">
+              {missionPoints.map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <CheckIcon className="w-[18px] shrink-0 mt-1" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            {/* Section 4 part2 */}
-            <div className=" py-10 md:py-0 w-full md:w-6/12 ">
-              <div
-                className="bg-[#FADBE2] w-[210px] h-60 rounded-3xl mx-auto relative
-                md:w-64 md:h-72 md:py-10 md:mr-0
-                lg:w-[280px] lg:h-[330px]
-                xl:w-72"
-              >
-                <img
-                  src={young1}
-                  className="w-[215px] h-auto rounded-3xl 
-                absolute left-[0px] top-8 
-                sm:left-[0px]
-                md:w-[100%] md:-left-10 md:top-[35px] md:h-56
-                lg:w-[300px] lg:left-[-60px] lg:top-[55px]
-                "
-                />
-              </div>
+          <div className="w-full md:w-4/12">
+            <div className="bg-[#FADBE2] rounded-3xl p-5">
+              <img
+                src={mobileImg}
+                alt="Mobile and web engineering deliverables"
+                className="w-full h-56 object-cover rounded-2xl shadow"
+              />
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

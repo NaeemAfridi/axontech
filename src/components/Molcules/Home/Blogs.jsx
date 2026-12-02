@@ -1,47 +1,35 @@
-import React from "react";
+import { Link } from "react-router-dom";
 import BlogsCard from "../../Atoms/BlogsCardHome";
-
-import svg1 from "../../../assets/4star.svg";
-import svg2 from "../../../assets/star.svg";
-import svg3 from "../../../assets/andro.svg";
-import potential from "../../../assets/potential.png";
-import screen from "../../../assets/screen.png";
-import hireing from "../../../assets/hireing.png";
+import { details } from "../../../assets/data/blogs";
 
 const Blogs = () => {
-  const images = [
-    {
-      svg: svg2,
-      img: hireing,
-      title: "Start Hiring",
-      content:
-        "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-    },
-    {
-      svg: svg3,
-      img: potential,
-      title: "5 Effective Ways Of Hiring",
-      content:
-        "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-    },
-    {
-      svg: svg1,
-      img: screen,
-      title: "Development Outsourcing",
-      content:
-        "Are you a restaurant owner looking to grow your business? Reach new customers when you join our network.",
-    },
-  ];
+  const featuredArticles = details.slice(0, 3);
+
   return (
-    <div className="w-full mt-14 flex flex-col ">
-      <span className="text-xl font-semibold">Blogs</span>
-      <div
-        className="flex flex-col flex-wrap gap-5 mt-3
-                    sm:flex-row"
-      >
-        {images.map((item) => (
+    <section className="w-full mt-14 flex flex-col">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 className="text-xl md:text-2xl font-semibold text-[#181945]">
+            Engineering &amp; AI Insights
+          </h2>
+          <p className="text-sm text-gray-600 mt-1">
+            Practical notes from FLEXER on software architecture, e-commerce,
+            and AI automation.
+          </p>
+        </div>
+        <Link
+          to="/blogs"
+          className="text-sm font-semibold text-[#00A7E1] hover:underline whitespace-nowrap"
+        >
+          View all articles &rarr;
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-6">
+        {featuredArticles.map((item) => (
           <BlogsCard
-            key={item.svg}
+            key={item.slug}
+            slug={item.slug}
             src={item.img}
             title={item.title}
             content={item.content}
@@ -49,7 +37,7 @@ const Blogs = () => {
           />
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

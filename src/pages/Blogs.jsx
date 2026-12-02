@@ -1,35 +1,32 @@
-import React from "react";
-import { BlogsCard, CardBlogs } from "../components/Atoms";
+import { CardBlogs } from "../components/Atoms";
 import { details } from "../assets/data/blogs.js";
 
-
 const Blogs = () => {
-
   return (
-    <div className="pb-5 mx-8 my-10 lg:px-16">
-      <div
-        className="mx-auto text-center flex flex-col items-center 
-            w-full md:w-8/12 
-            lg:w-full lg:px-16"
-      >
-        <span
-          className="block font-medium my-3
-              text-xl md:text-3xl "
-        >
-          Blogs
+    <div className="pb-12 mx-5 sm:mx-8 my-10 lg:px-16">
+      <div className="mx-auto text-center flex flex-col items-center max-w-2xl mb-10">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#00A7E1]">
+          FLEXER Journal
         </span>
+        <h1 className="font-semibold my-2 text-2xl md:text-3xl text-[#181945]">
+          Insights &amp; Technical Articles
+        </h1>
+        <p className="text-sm text-gray-600">
+          Guides on custom web development, WordPress, Shopify growth, and
+          practical AI agents.
+        </p>
       </div>
-      <div
-        className="flex flex-col justify-center flex-wrap gap-5 mt-3
-                    sm:flex-row"
-      >
-        {details.map((item, index) => (
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {details.map((item) => (
           <CardBlogs
-            key={index}
+            key={item.slug}
+            slug={item.slug}
             img={item.img}
             title={item.title}
             content={item.content}
-            navigate="/events"
+            category={item.category}
+            readTime={item.readTime}
           />
         ))}
       </div>
