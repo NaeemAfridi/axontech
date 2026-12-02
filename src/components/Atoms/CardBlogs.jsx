@@ -1,35 +1,52 @@
-import React from "react";
 import Arrow from "../../assets/Frame.svg";
 import { useNavigate } from "react-router-dom";
 
-const CardBlogs = ({ img, content, title }) => {
+const CardBlogs = ({ img, content, title, slug, category, readTime }) => {
   const navigate = useNavigate();
   const handleNavigate = () => {
-    navigate("/events");
+    navigate(slug ? `/blogs/${slug}` : "/blogs");
   };
 
   return (
-    <div
-      data-aos-duration="1000"
+    <article
+      data-aos-duration="900"
       data-aos="fade-up"
       data-aos-anchor-placement="top-bottom"
-      className="border w-full bg-white min-h-[300px] p-4 pt-4 mt-4 rounded-xl shadow-md
-                sm:w-[48%]
-                md:w-[31%] "
+      className="border border-gray-100 w-full bg-white p-4 rounded-2xl shadow-md flex flex-col justify-between"
     >
-      <img src={img} className="rounded-xl object-cover " />
-      <div className="px-1 pt-3">
-        <span className="block my-3 text-base font-semibold">{title}</span>
-        <span className="text-sm">{content}</span>
+      <div>
+        <img
+          src={img}
+          alt={title}
+          className="rounded-xl object-cover w-full h-48"
+        />
+        <div className="px-1 pt-4">
+          {(category || readTime) && (
+            <div className="flex items-center justify-between text-xs text-gray-500 mb-2">
+              <span className="font-semibold text-[#00A7E1] uppercase">
+                {category}
+              </span>
+              <span>{readTime}</span>
+            </div>
+          )}
+          <h3 className="my-2 text-base font-semibold text-[#181945] leading-snug">
+            {title}
+          </h3>
+          <p className="text-sm text-gray-600 leading-relaxed">{content}</p>
+        </div>
+      </div>
+
+      <div className="px-1 pt-4">
         <button
-          className="block w-fit my-5 text-xs text-start"
+          type="button"
+          className="inline-flex items-center gap-2 text-xs font-bold text-[#00A7E1] hover:underline"
           onClick={handleNavigate}
         >
-          <span className="text-xs font-bold">SEE MORE</span>
-          <img src={Arrow} className="w-3 mt-[-3px] inline-block font-normal" />
+          <span>READ ARTICLE</span>
+          <img src={Arrow} alt="" className="w-3 inline-block" aria-hidden="true" />
         </button>
       </div>
-    </div>
+    </article>
   );
 };
 

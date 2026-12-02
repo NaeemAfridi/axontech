@@ -1,5 +1,3 @@
-import React from "react";
-
 const Accordion = ({ id, heading, content, isActive, onClick }) => {
   return (
     <div className="w-full bg-white dark:border-gray-700">

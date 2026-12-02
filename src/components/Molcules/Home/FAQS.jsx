@@ -1,9 +1,8 @@
-import React from "react";
 import AccordionContainer from "./AccordionContainer";
 
-const FAQS = () => (
-  <div className="h-auto  flex flex-col w-full mt-10 py-0 md:py-10">
-    <span className="w-full text-center font-semibold text-xl">
+const Faqs = () => (
+  <div className="h-auto flex flex-col w-full mt-10 py-0 md:py-10">
+    <span className="w-full text-center font-semibold text-xl md:text-2xl text-[#181945]">
       Frequently Asked Questions
     </span>
     <div className="py-8">
@@ -12,4 +11,4 @@ const FAQS = () => (
   </div>
 );
 
-export default FAQS;
+export default Faqs;

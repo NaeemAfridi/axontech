@@ -1,5 +1,3 @@
-import React from "react";
-
 const LatestCard = ({ src, alt, content, title }) => {
   return (
     <div
@@ -8,7 +6,7 @@ const LatestCard = ({ src, alt, content, title }) => {
       className="w-full sm:w-[48%]
     md:w-[31%]  mt-8"
     >
-      <img src={src} alt="loading..." className="rounded-lg object-fill mb-4" />
+      <img src={src} alt={alt || title} className="rounded-lg object-fill mb-4" />
       <span className="text-xl font-medium block mt-0 md:mt-3 mb-2">
         {title}
       </span>

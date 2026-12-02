@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 const FileUpload = () => {
   const [uploadedFile, setUploadedFile] = useState(null);

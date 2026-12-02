@@ -1,36 +1,41 @@
-import React from "react";
 import Arrow from "../../assets/Frame.svg";
 import { useNavigate } from "react-router-dom";
 
-const BlogsCard = ({ src, title, content, svg }) => {
+const BlogsCard = ({ src, title, content, svg, slug }) => {
   const navigate = useNavigate();
 
   const handleClick = () => {
-    navigate("/events");
+    navigate(slug ? `/blogs/${slug}` : "/blogs");
   };
+
   return (
-    <div
+    <article
       data-aos="flip-left"
       data-aos-easing="ease-out-cubic"
-      data-aos-duration="2000"
-      className="w-full bg-white min-h-[300px] pt-4 mt-4 rounded-xl shadow-md
-                sm:w-[48%]
-                md:w-[31%] "
+      data-aos-duration="1200"
+      className="w-full bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 flex flex-col justify-between"
     >
-      <div className="px-4">
-        <img src={svg} className="w-6 h-8" />
-        <span className="block my-3 text-base font-semibold">{title}</span>
-        <span>{content}</span>
+      <div className="p-5">
+        {svg && <img src={svg} alt="" className="w-6 h-6 mb-2" aria-hidden="true" />}
+        <h3 className="my-2 text-base font-semibold text-[#181945] leading-snug">
+          {title}
+        </h3>
+        <p className="text-sm text-gray-600 leading-relaxed">{content}</p>
         <button
-          className="block w-fit my-5 text-xs text-start"
+          type="button"
+          className="inline-flex items-center gap-2 mt-4 text-xs font-bold text-[#00A7E1] hover:underline"
           onClick={handleClick}
         >
-          <span className="text-xs font-bold">SEE MORE</span>
-          <img src={Arrow} className="w-3 mt-[-3px] inline-block font-normal" />
+          <span>READ ARTICLE</span>
+          <img src={Arrow} alt="" className="w-3 inline-block" aria-hidden="true" />
         </button>
       </div>
-      <img src={src} />
-    </div>
+      <img
+        src={src}
+        alt={title}
+        className="w-full h-44 object-cover"
+      />
+    </article>
   );
 };
 

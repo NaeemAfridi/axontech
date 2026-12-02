@@ -1,33 +1,51 @@
-import React from "react";
-import img from "../../../assets/Summer-Vibes.png";
+import { Link } from "react-router-dom";
+import heroIllustration from "../../../assets/Summer-Vibes.png";
 
 const SummarVibes = () => {
   return (
-    <div
+    <section
       data-aos-duration="1000"
       data-aos="fade-in"
-      className="bg-transparent w-full  mx-auto flex flex-col md:flex-row justify-between my-2 md:my-5"
+      className="bg-transparent w-full mx-auto flex flex-col md:flex-row items-center justify-between my-4 md:my-8 gap-6"
     >
       <div className="w-full md:w-7/12 md:py-5 lg:py-10 text-center md:text-start">
-        <p className="w-full md:w-8/12 text-black text-5xl font-medium leading-tight my-4">
-          Taking your Idea to Scale
+        <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#00A7E1] bg-white/80 px-3 py-1 rounded-full mb-3 shadow-sm">
+          FLEXER Digital Engineering &amp; AI Agency
+        </span>
+        <h1 className="w-full md:w-11/12 text-[#181945] text-4xl sm:text-5xl font-semibold leading-tight my-3">
+          Taking Your Ideas to Scalable Production
+        </h1>
+        <p className="w-full md:w-11/12 text-gray-700 text-base font-normal leading-relaxed my-4">
+          FLEXER designs and builds custom web applications, WordPress &amp;
+          Shopify storefronts, business management systems, and intelligent AI
+          agents tailored to real operational workflows.
         </p>
-        <p className=" w-full md:w-11/12 text-black text-base font-normal leading-6 my-4">
-          Leverage a Software Development Company’s technological capability to
-          transform your ideas into reality with the right engineering talent.
-        </p>
-        <button className="bg-custom-gradient inline-flex items-center border-0 py-1 px-5 rounded-lg focus:outline-none text-gray-200 text-base mt-4 lg:mt-8 shadow-2xl">
-          Let’s Talk
-        </button>
+        <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mt-6">
+          <Link to="/contact">
+            <button
+              type="button"
+              className="bg-custom-gradient inline-flex items-center border-0 py-2.5 px-6 rounded-lg focus:outline-none text-white text-sm md:text-base font-medium shadow-lg"
+            >
+              Let&apos;s Talk
+            </button>
+          </Link>
+          <Link
+            to="/projects"
+            className="inline-flex items-center py-2.5 px-6 rounded-lg border border-[#00A7E1] text-[#00A7E1] hover:bg-white text-sm md:text-base font-medium transition-colors"
+          >
+            Explore Portfolio
+          </Link>
+        </div>
       </div>
-      <div className="w-full md:w-5/12 h-auto my-9 md:my-0">
+
+      <div className="w-full md:w-5/12 h-auto my-4 md:my-0">
         <img
-          src={img}
-          alt="lodaing..."
-          className="w-full h-[348px] md:h-full object-contain bg-fixed"
+          src={heroIllustration}
+          alt="FLEXER custom software and AI solutions illustration"
+          className="w-full h-[300px] md:h-[380px] object-contain"
         />
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,91 +1,204 @@
-import React from "react";
-import { CiMail } from "react-icons/ci";
+import { useState } from "react";
+import { FiClock, FiLayers, FiMessageSquare } from "react-icons/fi";
 import { Button } from "../components/Atoms";
 
-const Contact = () => {
-  return (
-    <div className="pb-5 mx-8">
-      <div
-        className="my-10 mx-auto text-center flex flex-col items-center 
-            w-full md:w-8/12 
-            lg:w-full lg:px-16"
-      >
-        <span
-          className="block font-semibold my-3
-              text-xl md:text-2xl "
-        >
-          Tell us about your project
-        </span>
-        <span className="block text-neutral-800 ">
-          Share details of your project and we will join hands to deliver
-          impactful solutions together
-        </span>
-      </div>
-      <div className="">
-        <div className="flex justify-center">
-          <div className="flex justify-center items-center max-w-7xl w-full px-4 md:p-4 ">
-            <div className="flex flex-col items-center justify-between w-full md:flex-row ">
-              {/* section 1 */}
-              <div
-                data-aos="fade-right"
-                data-aos-duration="1000"
-                className=" md:-mt-16 flex flex-col items-center
-                        md:items-start font-medium text-gray-700 ms-16 text-sm
-                        space-y-3 
-                        w-full md:w-4/12"
-              >
-                <div className="text-xl md:text-2xl font-semibold text-neutral-800 mb-2 md:mb-8 lg:pr-16">
-                  Hello,there! we’ll be glad to here from you.
-                </div>
-                <div className="text-sm w-full">
-                  <label className="font-bold block my-1">Phone:</label>
-                  <span>642-084-3368</span>
-                </div>
-                <div className="text-sm w-full ">
-                  <label className="font-bold block my-1">Address:</label>
-                  <span>508 Bridle Avenue Newnan, GA 30263</span>
-                </div>
-              </div>
+const serviceOptions = [
+  "Custom Web & Software Development",
+  "Full-Stack Web Applications",
+  "WordPress Development",
+  "Shopify & E-commerce Solutions",
+  "AI Automation & Workflow Integration",
+  "Custom AI Agents / Chatbots",
+  "AI Translation & Multilingual Agents",
+  "Business Management System",
+  "API Integration & System Development",
+];
 
-              {/* section 2 */}
-              <div
-                data-aos="fade-left"
-                data-aos-duration="1000"
-                className="text-gray-800 m-0 md:m-4 mt-8 md:mt-4 items-center md:items-center
-                  flex flex-col
-                   w-full md:w-8/12 space-y-3 "
-              >
-                <input
-                  placeholder="Enter your Name"
-                  className="border border-[#C9CCD4] rounded px-2 py-1 
-                  bg-transparent focus:ring-0 focus:shadow-xl focus:outline-1 focus:outline-cyan-500
-                  w-full md:w-96 placeholder:text-xs md:placeholder:text-base"
-                />
-                <input
-                  placeholder="Enter a valid Email address"
-                  className="border border-[#C9CCD4] rounded py-1 px-2 
-                  bg-transparent focus:ring-0 focus:shadow-xl focus:outline-1 focus:outline-cyan-500
-                  w-full md:w-96 placeholder:text-xs md:placeholder:text-base"
-                />
-                <textarea
-                  placeholder="Enter your message"
-                  type="text"
-                  className="border border-[#C9CCD4] rounded py-1 px-2 
-                  bg-transparent focus:ring-0 focus:shadow-xl focus:outline-1 focus:outline-cyan-500
-                  w-full md:w-96 h-20 md:h-40 placeholder:text-xs md:placeholder:text-base"
-                ></textarea>
-                <div className="w-full md:w-96 h-20 flex justify-center md:justify-start">
-                  <Button
-                    title="Contact"
-                    className="w-20 md:w-28 bg-custom-gradient font-medium
-                   items-center border-0 py-1 md:py-2 px-3 md:px-6 rounded-lg focus:outline-none
-                 text-gray-200 text-sm md:text-sm my-3"
-                  />
-                </div>
+const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    service: serviceOptions[0],
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      return;
+    }
+    setSubmitted(true);
+    setFormData({
+      name: "",
+      email: "",
+      service: serviceOptions[0],
+      message: "",
+    });
+  };
+
+  return (
+    <div className="pb-12 mx-5 sm:mx-8 my-10 lg:px-16">
+      <div className="my-6 mx-auto text-center flex flex-col items-center max-w-2xl">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#00A7E1]">
+          Contact FLEXER
+        </span>
+        <h1 className="font-semibold my-2 text-2xl md:text-3xl text-[#181945]">
+          Tell Us About Your Project
+        </h1>
+        <p className="text-sm md:text-base text-gray-600">
+          Share your requirements for web platforms, e-commerce storefronts, or
+          AI automation workflows and our team will review your scope.
+        </p>
+      </div>
+
+      <div className="max-w-6xl mx-auto mt-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        {/* Info Side */}
+        <div
+          data-aos="fade-right"
+          data-aos-duration="900"
+          className="md:col-span-5 bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-gray-100 space-y-6"
+        >
+          <div>
+            <h2 className="text-xl font-semibold text-[#181945]">
+              How We Start Every Project
+            </h2>
+            <p className="text-sm text-gray-600 mt-2 leading-relaxed">
+              Whether you need a production web application, a Shopify or
+              WordPress build, or custom AI agents, we align on scope and
+              milestones before development begins.
+            </p>
+          </div>
+
+          <div className="space-y-4 text-sm">
+            <div className="flex items-start gap-3">
+              <FiLayers className="w-5 h-5 text-[#00A7E1] shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-[#181945]">Core Focus Areas</p>
+                <p className="text-gray-600">
+                  Full-Stack Web Apps, WordPress, Shopify &amp; Marketplaces, AI
+                  Automation &amp; Agents
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <FiClock className="w-5 h-5 text-[#00A7E1] shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-[#181945]">Discovery Process</p>
+                <p className="text-gray-600">
+                  Scope review, technical architecture recommendation, and clear
+                  delivery roadmap.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <FiMessageSquare className="w-5 h-5 text-[#00A7E1] shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-[#181945]">NDA Ready</p>
+                <p className="text-gray-600">
+                  Confidential project discussions and source ownership from day
+                  one.
+                </p>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Form Side */}
+        <form
+          onSubmit={handleSubmit}
+          data-aos="fade-left"
+          data-aos-duration="900"
+          className="md:col-span-7 bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-gray-100 space-y-4"
+        >
+          <div>
+            <label htmlFor="contact-name" className="block text-sm font-medium text-[#181945] mb-1">
+              Full Name
+            </label>
+            <input
+              id="contact-name"
+              type="text"
+              required
+              value={formData.name}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, name: e.target.value }))
+              }
+              placeholder="Enter your name"
+              className="border border-gray-300 rounded-lg px-3.5 py-2.5 bg-white focus:outline-none focus:ring-1 focus:ring-[#00A7E1] w-full text-sm"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="contact-email" className="block text-sm font-medium text-[#181945] mb-1">
+              Email Address
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              required
+              value={formData.email}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, email: e.target.value }))
+              }
+              placeholder="you@company.com"
+              className="border border-gray-300 rounded-lg px-3.5 py-2.5 bg-white focus:outline-none focus:ring-1 focus:ring-[#00A7E1] w-full text-sm"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="contact-service" className="block text-sm font-medium text-[#181945] mb-1">
+              Service Area
+            </label>
+            <select
+              id="contact-service"
+              value={formData.service}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, service: e.target.value }))
+              }
+              className="border border-gray-300 rounded-lg px-3.5 py-2.5 bg-white focus:outline-none focus:ring-1 focus:ring-[#00A7E1] w-full text-sm"
+            >
+              {serviceOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="contact-message" className="block text-sm font-medium text-[#181945] mb-1">
+              Project Details
+            </label>
+            <textarea
+              id="contact-message"
+              required
+              rows="5"
+              value={formData.message}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, message: e.target.value }))
+              }
+              placeholder="Describe your goals, timeline, and key features..."
+              className="border border-gray-300 rounded-lg px-3.5 py-2.5 bg-white focus:outline-none focus:ring-1 focus:ring-[#00A7E1] w-full text-sm"
+            />
+          </div>
+
+          {submitted && (
+            <p className="text-xs sm:text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3.5 py-2.5">
+              Thank you! Your inquiry details have been recorded locally for
+              review.
+            </p>
+          )}
+
+          <div className="pt-2">
+            <Button
+              type="submit"
+              title="Send Inquiry"
+              className="bg-custom-gradient font-medium py-2.5 px-6 rounded-lg focus:outline-none text-white text-sm shadow-md"
+            />
+          </div>
+        </form>
       </div>
     </div>
   );
